@@ -1127,6 +1127,17 @@ h1, h2, h3, .tt-logo-name, .tt-num {
   }
 
   .tt-card-feat { grid-row: auto; min-height: 0; }
+
+  .tt-shot-full {
+    height: auto;
+    background: #7b68ee;
+  }
+
+  .tt-shot-full img {
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+  }
   .tt-pills { justify-content: flex-start; }
   .tt-scope { width: min(100%, 380px); margin: 12px auto 0; }
   .tt-lead { max-width: none; }

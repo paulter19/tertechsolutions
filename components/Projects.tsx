@@ -17,7 +17,7 @@ export default function Projects() {
         <div className="tt-work-grid">
           {projects.map((project, index) => (
             <article key={project.title} className="tt-work">
-              <div className="tt-shot">
+              <div className={`tt-shot${project.frame === "full" ? " tt-shot-full" : ""}`}>
                 <div className="tt-browser" aria-hidden="true">
                   <i />
                   <i />
