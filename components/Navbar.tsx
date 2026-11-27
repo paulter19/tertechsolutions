@@ -1,49 +1,57 @@
+"use client";
+
+import { useState } from "react";
+import Logo from "@/components/Logo";
+
+const links = [
+  { href: "#services", label: "Services" },
+  { href: "#why", label: "Why TerTech" },
+  { href: "#projects", label: "Work" },
+  { href: "#pricing", label: "Pricing" },
+];
+
 export default function Navbar() {
-    return (
-      <header className="fixed w-full z-50 backdrop-blur-xl bg-black/30 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+  const [open, setOpen] = useState(false);
 
-          
-        <a href="/" className="inline-block">
-          <h1 className="text-2xl font-bold text-emerald-400">
-            TerTechSolutions
-          </h1>
+  return (
+    <header className="tt-nav">
+      <div className="tt-nav-inner">
+        <Logo />
+
+        <nav className="tt-nav-links" aria-label="Primary">
+          {links.map((link) => (
+            <a key={link.href} href={link.href}>
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <a href="#contact" className="tt-btn tt-btn-primary">
+          Start a Project
         </a>
-  
-          <nav className="hidden md:flex gap-8 text-gray-300">
-            <a href="#services" className="hover:text-white transition">
-                Services
-            </a>
 
-            <a href="#projects" className="hover:text-white transition">
-                Showcase
-            </a>
+        <button
+          className="tt-menu-btn"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? "✕" : "☰"}
+        </button>
+      </div>
 
-            <a href="#pricing" className="hover:text-white transition">
-                Pricing
+      {open && (
+        <div className="tt-mobile-panel">
+          {links.map((link) => (
+            <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
+              {link.label}
             </a>
-
-            <a href="#contact" className="hover:text-white transition">
-                Let's Talk
-            </a>
-
-           {/*  <a
-              href="/Resume_Paul_Final.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="..."
-            >
-              Resume
-            </a> */}
-          </nav>
-  
-          <a
-            href="#contact"
-            className="bg-emerald-400 text-black hover:bg-emerald-300 px-5 py-3 rounded-full font-semibold transition"
-            >
+          ))}
+          <a href="#contact" className="tt-btn tt-btn-primary" onClick={() => setOpen(false)}>
             Start a Project
           </a>
         </div>
-      </header>
-    );
-  }
+      )}
+    </header>
+  );
+}

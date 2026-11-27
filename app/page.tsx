@@ -2,22 +2,22 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import WhyTerTech from "@/components/WhyTerTech";
-import Projects from "@/components/Projects";
 import Process from "@/components/Process";
+import Projects from "@/components/Projects";
+import Pricing from "@/components/Pricing";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
-import Pricing from "@/components/Pricing";
 
 export default function Home() {
   return (
-    <main className="bg-[#070B14] text-white overflow-hidden">
+    <main>
       <Navbar />
       <Hero />
-      <Projects />
       <Services />
-      <Pricing /> 
       <WhyTerTech />
-     {/*  <Process /> */}
+      <Process />
+      <Projects />
+      <Pricing />
       <CTA />
       <Footer />
     </main>

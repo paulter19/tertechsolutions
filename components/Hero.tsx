@@ -1,39 +1,65 @@
+import Starfield from "@/components/Starfield";
+
 export default function Hero() {
-    return (
-      <section className="min-h-screen flex items-center relative">
-  
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-600/20 via-transparent to-emerald-500/20 blur-3xl" />
-  
-        <div className="max-w-7xl mx-auto px-6 relative pt-24">
-  
-          <span className="text-emerald-400 uppercase tracking-widest">
-            Software Solutions Agency
-          </span>
-  
-          <h1 className="text-6xl md:text-8xl font-black mt-6 leading-none">
-            We Build Software That
-            <span className="text-blue-400"> Grows Businesses.</span>
+  return (
+    <section className="tt-hero">
+      <div className="tt-aurora tt-aurora-a" />
+      <div className="tt-aurora tt-aurora-b" />
+      <Starfield className="tt-stars" />
+
+      <div className="tt-hero-layout">
+        <div className="tt-hero-copy">
+          <p className="tt-kicker tt-fade tt-d1">TerTech Solutions</p>
+          <h1 className="tt-fade tt-d2">
+            Custom websites
+            <br />
+            and <em>mobile apps.</em>
           </h1>
-  
-          <p className="mt-8 text-xl text-gray-400 max-w-3xl">
-            Websites, mobile apps, client portals, dashboards, and custom
-            software engineered to help businesses move faster.
+          <p className="tt-hero-sub tt-fade tt-d3">
+            Portals, dashboards, and custom software built around the way your
+            team already works.
           </p>
-  
-          <div className="mt-12 flex gap-4 flex-wrap">
-            <a href="#contact" className="bg-emerald-500 px-8 py-4 rounded-full font-bold">
+          <div className="tt-hero-actions tt-fade tt-d4">
+            <a href="#contact" className="tt-btn tt-btn-primary">
               Book Consultation
             </a>
-  
-            <a
-              href="#projects"
-              className="border border-white/20 px-8 py-4 rounded-full"
-            >
-              View Projects
+            <a href="#projects" className="tt-btn tt-btn-ghost">
+              See the work
             </a>
           </div>
-  
+          <ul className="tt-caps tt-fade tt-d4">
+            <li>Web</li>
+            <li>Mobile</li>
+            <li>Portals</li>
+            <li>Automation</li>
+          </ul>
         </div>
-      </section>
-    );
-  }
+
+        <div className="tt-scope" aria-hidden="true">
+          <div className="tt-scope-glow" />
+          <div className="tt-sweep" />
+          <div className="tt-cross" />
+          <div className="tt-ring tt-ring-a" />
+          <div className="tt-ring tt-ring-b" />
+          <div className="tt-ring tt-ring-c" />
+          <div className="tt-bracket tt-bracket-tl" />
+          <div className="tt-bracket tt-bracket-tr" />
+          <div className="tt-bracket tt-bracket-bl" />
+          <div className="tt-bracket tt-bracket-br" />
+          <div className="tt-sat">
+            <span />
+          </div>
+          <div className="tt-pin" style={{ top: "12%", left: "8%" }}>
+            <i /> Web
+          </div>
+          <div className="tt-pin" style={{ top: "58%", right: "0%", animationDelay: "0.6s" }}>
+            <i /> Apps
+          </div>
+          <div className="tt-pin" style={{ bottom: "14%", left: "14%", animationDelay: "1.1s" }}>
+            <i /> Systems
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
